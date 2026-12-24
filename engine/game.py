@@ -142,6 +142,12 @@ class Game:
 
         CollisionSystem.move(self.player, solids, dt)
 
+        #Enforce level horizontal boundaries
+        CollisionSystem.constrain_to_world(
+            self.player,
+            self.level.width
+        )
+
         # Update damage cooldown
         self.player.update_damage_cooldown(dt)
 

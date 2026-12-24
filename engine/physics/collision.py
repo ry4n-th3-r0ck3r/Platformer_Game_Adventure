@@ -77,3 +77,20 @@ class CollisionSystem:
             ):
                 entity.y = solid.y + solid.height
                 entity.velocity_y = 0
+
+    @staticmethod
+    def constrain_to_world(entity, world_width):
+
+        # Left boundary
+        if entity.x < 0:
+            entity.x = 0
+
+            if entity.velocity_x < 0:
+                entity.velocity_x = 0
+
+        # Right boundary
+        if entity.x + entity.width > world_width:
+            entity.x = world_width - entity.width
+
+            if entity.velocity_x > 0:
+                entity.velocity_x = 0

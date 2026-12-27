@@ -26,6 +26,9 @@ class Game:
             (self.width, self.height)
         )
 
+        # Initialize transition state
+        self.transition_locked = False
+
         pygame.display.set_caption("Platformer")
 
         # Game clock
@@ -152,10 +155,24 @@ class Game:
         self.player.update_damage_cooldown(dt)
 
         # Process gameplay interactions
-        InteractionHandler.handle(
+        transition = InteractionHandler.handle(
             self.player,
             self.level.entities
         )
+
+        if transition is None:
+
+            # Player isn't touching a doorway.
+            # Allow the next doorway to activate.
+            self.transition_locked = False
+
+        elif not self.transition_locked:
+
+            # Player touched a doorway and transitions are allowed.
+            self.transition_locked = True
+
+            # Load the destination level.
+            self.transition_to_level(transition)
 
         # Synchronize active entities
         self.entities = [self.player] + self.level.entities
@@ -172,3 +189,33 @@ class Game:
 
         # Update display
         pygame.display.flip()
+
+    def transition_to_level(self, transition):
+
+        # Load destination level
+        self.level = self.level_manager.load_level(
+            transition.destination_level
+        )
+
+        # Move player to destination
+        self.player.x = float(transition.spawn_x)
+        self.player.y = float(transition.spawn_y)
+
+        # Reset movement
+        self.player.velocity_x = 0
+        self.player.velocity_y = 0
+        self.player.grounded = False
+
+        # Update active entities
+        self.entities = [self.player] + self.level.entities
+
+        # Update camera dimensions
+        self.camera.world_width = self.level.width
+        self.camera.world_height = self.level.height
+
+        self.camera.follow(self.player)
+
+        print(
+            f"Transitioned to level "
+            f"{transition.destination_level + 1}"
+        )

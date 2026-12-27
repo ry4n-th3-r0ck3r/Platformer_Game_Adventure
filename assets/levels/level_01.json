@@ -121,6 +121,18 @@
     "height": 20,
     "color": [255, 0, 0],
     "damage": 25
-    }
+    },
+
+    {
+    "type": "level_transition",
+    "x": 1500,
+    "y": 470,
+    "width": 50,
+    "height": 80,
+    "color": [255, 0, 0],
+    "destination_level": 1,
+    "spawn_x": 100,
+    "spawn_y": 450
+}
   ]
 }

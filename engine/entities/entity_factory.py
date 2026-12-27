@@ -1,6 +1,7 @@
 from engine.entities.entity import Entity
 from engine.entities.collectible import Collectible
 from engine.entities.hazard import Hazard
+from engine.entities.level_transition import LevelTransition
 
 
 class EntityFactory:
@@ -74,5 +75,20 @@ EntityFactory.register(
         height=data["height"],
         color=tuple(data["color"]),
         damage=data.get("damage", 1)
+    )
+)
+
+#Register level transitions
+EntityFactory.register(
+    "level_transition",
+    lambda data: LevelTransition(
+        x=data["x"],
+        y=data["y"],
+        width=data["width"],
+        height=data["height"],
+        color=tuple(data["color"]),
+        destination_level=data["destination_level"],
+        spawn_x=data["spawn_x"],
+        spawn_y=data["spawn_y"]
     )
 )

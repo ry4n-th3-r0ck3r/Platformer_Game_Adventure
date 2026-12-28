@@ -94,3 +94,20 @@ class CollisionSystem:
 
             if entity.velocity_x > 0:
                 entity.velocity_x = 0
+
+    @staticmethod
+    def constrain_vertical(entity, world_height):
+
+        # Top boundary
+        if entity.y < 0:
+
+            entity.y = 0
+
+            if entity.velocity_y < 0:
+                entity.velocity_y = 0
+
+        # Bottom boundary
+        if entity.y >= world_height:
+            return True
+
+        return False

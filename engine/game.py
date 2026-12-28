@@ -119,6 +119,23 @@ class Game:
 
         pygame.quit()
 
+    # DEBUG Shortcut for testing player location
+    def print_player_position(self):
+
+        player = self.player
+
+        print(
+            f"\n[PLAYER DEBUG]\n"
+            f"Position: X={player.x:.2f}, Y={player.y:.2f}\n"
+            f"Left:     {player.x:.2f}\n"
+            f"Right:    {player.x + player.width:.2f}\n"
+            f"Top:      {player.y:.2f}\n"
+            f"Bottom:   {player.y + player.height:.2f}\n"
+            f"Grounded: {player.grounded}\n"
+            f"Velocity: ({player.velocity_x:.2f}, "
+            f"{player.velocity_y:.2f})\n"
+        )
+
     def handle_events(self):
 
         for event in pygame.event.get():
@@ -130,11 +147,21 @@ class Game:
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_n:
                 self.next_level()
 
-            # Handle jumping
+            # Print player coordinates when P is pressed
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_p:
+                self.print_player_position()
+
+
+            # Handle jumping only while alive
             elif self.input_handler.get_jump_input(event):
-                self.player.jump()
+                if self.player.alive:
+                    self.player.jump()
 
     def update(self, dt):
+
+        # Stop gameplay updates if the player is dead
+        if not self.player.alive:
+            return
 
         direction = self.input_handler.get_horizontal_input()
 
@@ -150,6 +177,19 @@ class Game:
             self.player,
             self.level.width
         )
+
+        #Implements instant death if player falls into pits
+        fell_out_of_world = CollisionSystem.constrain_vertical(
+            self.player,
+            self.level.height
+        )
+
+        if fell_out_of_world:
+            self.player.kill()
+
+            print("Player fell out of the world!")
+
+            return
 
         # Update damage cooldown
         self.player.update_damage_cooldown(dt)

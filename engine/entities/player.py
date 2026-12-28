@@ -94,3 +94,12 @@ class Player(Entity):
                 0.0,
                 self.damage_timer - dt
             )
+
+#Method for bypassing damage cooldown for instant death state
+    def kill(self):
+
+        self.health = 0
+        self.alive = False
+
+        self.velocity_x = 0
+        self.velocity_y = 0

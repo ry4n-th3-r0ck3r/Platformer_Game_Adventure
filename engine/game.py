@@ -6,7 +6,7 @@ from engine.input_handler import InputHandler
 from engine.physics.collision import CollisionSystem
 from engine.camera import Camera
 from pathlib import Path
-from engine.levels.level_loader import LevelLoader
+from engine.debug_overlay import DebugOverlay
 from engine.levels.level_manager import LevelManager
 from engine.interactions.interaction_handler import InteractionHandler
 
@@ -36,6 +36,9 @@ class Game:
 
         # Initialize renderer
         self.renderer = Renderer(self.screen)
+
+        # Initialize debug overlay
+        self.debug_overlay = DebugOverlay()
 
         # Initialize input handler
         self.input_handler = InputHandler()
@@ -119,23 +122,6 @@ class Game:
 
         pygame.quit()
 
-    # DEBUG Shortcut for testing player location
-    def print_player_position(self):
-
-        player = self.player
-
-        print(
-            f"\n[PLAYER DEBUG]\n"
-            f"Position: X={player.x:.2f}, Y={player.y:.2f}\n"
-            f"Left:     {player.x:.2f}\n"
-            f"Right:    {player.x + player.width:.2f}\n"
-            f"Top:      {player.y:.2f}\n"
-            f"Bottom:   {player.y + player.height:.2f}\n"
-            f"Grounded: {player.grounded}\n"
-            f"Velocity: ({player.velocity_x:.2f}, "
-            f"{player.velocity_y:.2f})\n"
-        )
-
     def handle_events(self):
 
         for event in pygame.event.get():
@@ -147,10 +133,9 @@ class Game:
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_n:
                 self.next_level()
 
-            # Print player coordinates when P is pressed
+            # Toggle debug overlay with P
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_p:
-                self.print_player_position()
-
+                self.debug_overlay.toggle()
 
             # Handle jumping only while alive
             elif self.input_handler.get_jump_input(event):
@@ -226,6 +211,15 @@ class Game:
 
         for entity in self.entities:
             self.renderer.draw_entity(entity, self.camera)
+
+        # Draw debug information over the game
+        self.debug_overlay.draw(
+            self.screen,
+            self.player,
+            self.level_manager,
+            self.clock,
+            self.entities
+        )
 
         # Update display
         pygame.display.flip()

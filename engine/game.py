@@ -9,6 +9,7 @@ from pathlib import Path
 from engine.debug_overlay import DebugOverlay
 from engine.levels.level_manager import LevelManager
 from engine.interactions.interaction_handler import InteractionHandler
+from engine.game_over_screen import GameOverScreen
 
 
 class Game:
@@ -39,6 +40,9 @@ class Game:
 
         # Initialize debug overlay
         self.debug_overlay = DebugOverlay()
+
+        # Initialize Game Over screen
+        self.game_over_screen = GameOverScreen()
 
         # Initialize input handler
         self.input_handler = InputHandler()
@@ -128,19 +132,35 @@ class Game:
 
             if event.type == pygame.QUIT:
                 self.running = False
+                continue
 
-            # Switch to the next level when N is pressed
+            # Handle Game Over menu
+            if not self.player.alive:
+
+                choice = self.game_over_screen.handle_event(
+                    event,
+                    self.screen
+                )
+
+                if choice == "YES":
+                    self.restart_level()
+
+                elif choice == "NO":
+                    self.running = False
+
+                continue
+
+            # Toggle debug overlay
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_p:
+                self.debug_overlay.toggle()
+
+            # Switch to next level
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_n:
                 self.next_level()
 
-            # Toggle debug overlay with P
-            elif event.type == pygame.KEYDOWN and event.key == pygame.K_p:
-                self.debug_overlay.toggle()
-
-            # Handle jumping only while alive
+            # Handle jumping
             elif self.input_handler.get_jump_input(event):
-                if self.player.alive:
-                    self.player.jump()
+                self.player.jump()
 
     def update(self, dt):
 
@@ -221,6 +241,10 @@ class Game:
             self.entities
         )
 
+        # Draw Game Over screen if player is dead
+        if not self.player.alive:
+            self.game_over_screen.draw(self.screen)
+
         # Update display
         pygame.display.flip()
 
@@ -253,3 +277,41 @@ class Game:
             f"Transitioned to level "
             f"{transition.destination_level + 1}"
         )
+
+    def restart_level(self):
+
+        # Reload the current level from its original JSON configuration
+        current_level = self.level_manager.current_index
+
+        self.level = self.level_manager.load_level(current_level)
+
+        # Restore player position
+        self.player.x = float(self.level.spawn_x)
+        self.player.y = float(self.level.spawn_y)
+
+        # Reset movement
+        self.player.velocity_x = 0
+        self.player.velocity_y = 0
+        self.player.grounded = False
+
+        # Restore health and life
+        self.player.health = self.player.max_health
+        self.player.alive = True
+        self.player.damage_timer = 0
+
+        # Reset transition state
+        self.transition_locked = False
+
+        # Reset menu selection
+        self.game_over_screen.reset_selection()
+
+        # Rebuild active entity list
+        self.entities = [self.player] + self.level.entities
+
+        # Update camera dimensions
+        self.camera.world_width = self.level.width
+        self.camera.world_height = self.level.height
+
+        self.camera.follow(self.player)
+
+        print(f"Restarted level {current_level + 1}")

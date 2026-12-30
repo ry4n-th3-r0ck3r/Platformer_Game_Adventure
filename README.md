@@ -1,128 +1,386 @@
 # Platform Game Adventure
-An application built from Platform_Game
 
-## Project Overview
+A 2D adventure platformer developed in Python using Pygame.
 
-**Platform Game Adventure** is a 2D adventure-style platformer developed using Python and Pygame.
+**Development Status:** Active Development  
+**Current Focus:** Gameplay Development and Level Design  
+**Development Model:** Incremental / Agile
 
-The purpose of this project is to create a complete, playable game using a previously developed custom platformer engine as its foundation.
+## 1. Project Overview
 
-Unlike the original engine project, which focused on building reusable systems and establishing the underlying architecture, this project focuses on implementing actual gameplay, level progression, player objectives, and interactive environments.
+**Platform Game Adventure** is a 2D adventure-style platformer built using a custom Python and Pygame game engine.
 
-The game will be developed incrementally, with additional features introduced and tested as needed.
+The project builds upon the separately developed **Platform_Game** engine, which established the core architecture for player movement, physics, collision detection, entity management, and level loading.
 
-## Project Goals
+While the original project focused on developing reusable game systems, Platform Game Adventure focuses on applying those systems to create a complete, playable game.
 
-The primary objective is to develop a functional adventure-style platformer that provides an enjoyable and cohesive gameplay experience.
+Development is incremental and guided by gameplay requirements. Features are introduced, tested, and refined as the game evolves.
 
-Development goals include:
+The game's setting, characters, story, and visual direction have not yet been finalized.
 
-- Create a playable character with responsive movement and controls.
-- Design interconnected or sequential levels with meaningful objectives.
-- Introduce enemies, obstacles, collectibles, and environmental interactions.
-- Implement player health, damage, death, and respawning mechanics.
-- Develop game-state management, including menus, pausing, and game-over functionality.
-- Introduce graphics, animations, sound effects, and music.
-- Establish level progression and completion conditions.
-- Maintain reliable performance and consistent gameplay behavior.
-- Produce a complete, playable game.
+## 2. Project Objectives
 
-## Development Foundation
+The primary objective is to develop a functional, cohesive, and enjoyable 2D adventure platformer.
 
-This project is based on a custom 2D platformer engine developed separately in Python using Pygame.
+Key objectives include:
 
-The original engine provides the foundation for the game's core functionality, including:
+- Develop responsive and consistent player controls.
+- Create engaging platforming challenges and interactive environments.
+- Design multiple playable levels with progression between them.
+- Implement collectibles, hazards, enemies, and other gameplay mechanics.
+- Establish meaningful objectives and completion conditions.
+- Develop reliable health, damage, death, and restart systems.
+- Introduce graphics, animations, audio, and user interfaces.
+- Maintain modular, maintainable, and extensible code.
+- Test gameplay systems throughout development.
+- Produce a complete game with a defined beginning, progression, and ending.
 
-- Main game loop and delta-time management
-- Player movement and input handling
-- Gravity, jumping, and collision detection
-- Camera tracking and world boundaries
-- JSON-based level loading and management
-- Entity creation through a registry-based factory
-- Collectible and hazard interactions
-- Player scoring and health management
-- Damage cooldowns and death detection
-- Automated testing of gameplay systems
+These objectives may evolve as development progresses.
 
-These systems will be adapted and extended as necessary to support the requirements of the game.
+## 3. Technology
 
-The original engine will remain a separate project. Improvements that provide general-purpose functionality may also be incorporated into the original codebase.
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Game Framework | Pygame |
+| Development Environment | PyCharm |
+| Operating System | Ubuntu Linux |
+| Version Control | Git |
+| Level Configuration | JSON |
+| Automated Testing | Python unittest |
 
-## Development Approach
+The project uses a custom game engine rather than a commercial game development engine.
 
-Development will follow an incremental, sprint-based approach.
+## 4. Getting Started
 
-Each sprint will focus on a specific feature or group of related features.
+### Requirements
 
-New functionality will be implemented, tested, and integrated with existing systems before proceeding to the next stage.
+- Python 3
+- Pygame
+- A compatible operating system
 
-The project will prioritize:
+### Running the Game
 
-- Modular and maintainable code
-- Reusable systems where practical
-- Separation of engine functionality and game-specific behavior
-- Incremental development and testing
-- Clear documentation
-- Version control using Git
+From the project root directory:
 
-## Planned Features
+```bash
+python main.py
+```
 
-The following features are planned for future development.
+Ensure that Python and Pygame are installed in the active environment.
 
-### Gameplay
+### Controls
 
-- Player movement and platforming challenges
-- Collectible items and rewards
-- Environmental hazards
-- Enemies and combat mechanics
-- Health and recovery systems
-- Player death and respawning
-- Level objectives and progression
+| Input | Action |
+|---|---|
+| A / D | Move horizontally |
+| W / S | Additional movement input where applicable |
+| Jump Key | Jump |
+| P | Toggle real-time debug overlay |
+| N | Advance to the next level (development shortcut) |
 
-### Game Systems
+### Game Over Menu
 
-- Main menu and pause functionality
-- Game-over and restart functionality
-- Heads-up display (HUD)
-- Animation and sprite management
-- Audio and music playback
-- Enemy behavior and basic artificial intelligence
-- Level transitions and checkpoints
+| Input | Action |
+|---|---|
+| W / Up Arrow | Move selection upward |
+| S / Down Arrow | Move selection downward |
+| Enter | Confirm selection |
+| Mouse Click | Select an option |
 
-### World Design
+When the player dies, the Game Over screen presents two options:
 
-- Multiple playable levels
-- Distinct environments
+**YES:** Restart the current level.
+
+**NO:** Exit the game.
+
+The development shortcut for switching levels may be removed or replaced as the game approaches completion.
+
+## 5. Current Features
+
+The following systems have been implemented.
+
+### Player Systems
+
+- Horizontal movement
+- Jumping and gravity
+- Grounded-state detection
+- Health management
+- Damage handling and cooldowns
+- Player death detection
+- Restart functionality
+
+### Physics and Collision
+
+- Delta-time-based movement
+- Solid platform collision
+- Horizontal world boundaries
+- Upper world boundary
+- Lower world death detection
+
+**Note:** Upper boundary behavior has been manually verified. Lower boundary death detection has been implemented but awaits testing with actual pits.
+
+### Level Management
+
+- JSON-based level configuration
+- Multiple registered levels
+- Level loading and switching
+- Configurable level transitions
+- Destination-specific player spawn positions
+- Camera tracking and world dimension updates
+
+### Entity and Interaction Systems
+
+- Registry-based entity creation
+- Collectible entities
+- Hazard entities
+- Level transition entities
+- Collision-based interaction detection
+- Collectible scoring
+- Damage interactions
+
+### User Interface
+
+- Game Over screen
+- Restart and exit options
+- Keyboard and mouse menu navigation
+- Real-time debug overlay
+
+### Debugging Tools
+
+The debug overlay can be toggled using the **P** key.
+
+It provides real-time information including:
+
+- Current level
+- Player world coordinates
+- Horizontal and vertical velocity
+- Grounded state
+- Health
+- Alive/dead state
+- Frame rate
+- Active entity count
+
+These tools assist with gameplay testing, level construction, and troubleshooting.
+
+## 6. Project Architecture
+
+The project uses a modular architecture that separates gameplay systems into distinct components.
+
+### Core Components
+
+| Component | Responsibility |
+|---|---|
+| Game | Main loop, gameplay coordination, and state handling |
+| Renderer | Drawing game entities |
+| Input Handler | Processing player input |
+| Camera | Viewport tracking and positioning |
+| Collision System | Movement and collision resolution |
+| Level Manager | Loading and switching levels |
+| Entity Factory | Creating entities from configuration data |
+| Interaction Detector | Identifying overlapping entities |
+| Interaction Handler | Processing gameplay interactions |
+| Debug Overlay | Displaying development information |
+| Game Over Screen | Rendering and handling the Game Over menu |
+
+### Architecture Principles
+
+Development follows several guiding principles:
+
+1. **Modularity:** Systems should have clearly defined responsibilities.
+2. **Maintainability:** Code should remain understandable and reasonably easy to modify.
+3. **Extensibility:** New functionality should integrate with existing systems where practical.
+4. **Separation of Concerns:** Game-specific behavior should remain distinct from general-purpose engine functionality.
+5. **Incremental Development:** Features should be implemented and validated in manageable stages.
+6. **Practical Optimization:** Performance improvements should address demonstrated needs rather than speculative requirements.
+
+The original engine remains a separate project.
+
+General-purpose improvements developed during game production may be incorporated into the original engine when appropriate.
+
+## 7. Development Workflow
+
+Development follows a flexible, sprint-based approach inspired by Agile software development.
+
+Each sprint focuses on a specific feature, gameplay system, or development objective.
+
+### Development Cycle
+
+1. Identify a gameplay requirement or development objective.
+2. Define the expected behavior and acceptance criteria.
+3. Implement the necessary functionality.
+4. Test the implementation.
+5. Resolve identified problems.
+6. Integrate the completed functionality.
+7. Document meaningful changes.
+8. Reassess priorities before beginning the next task.
+
+### Development Guidelines
+
+- Prioritize playable functionality.
+- Avoid unnecessary complexity.
+- Reuse existing systems where practical.
+- Maintain compatibility with established gameplay systems.
+- Introduce automated tests for appropriate functionality.
+- Use Git to preserve development milestones.
+- Refactor code when necessary to support maintainability.
+- Allow development priorities to change based on testing and gameplay needs.
+
+Sprints are intended to organize development rather than impose rigid schedules.
+
+## 8. Development Roadmap
+
+The roadmap identifies current priorities and potential future development.
+
+It is subject to change as the project evolves.
+
+### Phase 1: Gameplay Foundation
+
+**Status: Substantially Implemented**
+
+Objectives:
+
+- Establish player movement and jumping.
+- Implement physics and collision handling.
+- Support multiple levels.
+- Implement entity interactions.
+- Establish health and damage systems.
+- Implement world boundaries.
+- Introduce level transitions.
+- Develop debugging tools.
+- Implement Game Over and restart functionality.
+
+Remaining work includes additional testing, refinement, and resolving any identified issues.
+
+### Phase 2: Playable Level Development
+
+**Status: Current Priority**
+
+Objectives:
+
+- Design a complete first level.
+- Establish a logical starting area.
+- Create platforming challenges.
+- Position collectibles and environmental hazards.
+- Introduce meaningful level objectives.
+- Establish level completion conditions.
+- Connect gameplay progression between levels.
+- Test level difficulty and player experience.
+
+**Completion Criteria:**
+
+The first level should be playable from beginning to end, using the existing gameplay systems to provide a coherent experience.
+
+### Phase 3: Gameplay Expansion
+
+**Status: Planned**
+
+Potential features:
+
+- Enemy entities
+- Enemy movement and behavior
+- Combat mechanics
+- Additional environmental hazards
 - Interactive objects
-- Exploration and platforming challenges
-- Increasing gameplay difficulty
-- Defined objectives and completion conditions
+- Checkpoints
+- Additional player abilities
+- More complex level progression
+- Additional playable levels
 
-Additional features may be introduced as development progresses.
+Features will be prioritized according to gameplay requirements.
 
-## Current Development Status
+### Phase 4: Presentation and Interface
 
-**Status: Early Development**
+**Status: Planned**
 
-The initial project structure and core gameplay systems have been inherited from the original platformer engine.
+Potential features:
 
-Development is now transitioning toward creating a complete adventure-style platformer.
+- Character sprites
+- Animation systems
+- Environment graphics
+- Sound effects
+- Background music
+- Main menu
+- Pause menu
+- Heads-up display
+- Improved Game Over presentation
 
-The immediate priorities are establishing the game's design, implementing game-state management, and developing the first playable level.
+Presentation improvements may be introduced earlier when they support gameplay development.
 
-## Technology
+### Phase 5: Testing and Polish
 
-**Programming Language:** Python
+**Status: Future Development**
 
-**Game Framework:** Pygame
+Objectives:
 
-**Development Environment:** PyCharm / Ubuntu Linux
+- Expand automated test coverage.
+- Resolve remaining gameplay defects.
+- Improve consistency and responsiveness.
+- Refine level difficulty.
+- Evaluate performance.
+- Improve user experience.
+- Finalize progression and completion conditions.
+- Prepare a playable release.
 
-**Version Control:** Git
+These phases represent general development priorities rather than fixed deadlines.
 
-## Testing
+## 9. Current Sprint
 
-The project includes automated tests inherited from the original engine.
+### Objective: Develop a Complete First Level
+
+The immediate development objective is to transform the existing test environment into a functional platforming level.
+
+### Planned Tasks
+
+- [ ] Establish the level's starting area.
+- [ ] Design platform placement and traversal challenges.
+- [ ] Position collectibles.
+- [ ] Incorporate environmental hazards.
+- [ ] Test jump distances and platform accessibility.
+- [ ] Verify level transition behavior.
+- [ ] Test Game Over and restart behavior during normal gameplay.
+- [ ] Refine level layout based on testing.
+
+### Acceptance Criteria
+
+The sprint will be considered complete when:
+
+- The player can navigate the level using established controls.
+- Platforms and environmental objects behave as expected.
+- Collectibles and hazards function correctly.
+- Death and restart behavior operate reliably.
+- The player can reach the level exit.
+- No known critical defects prevent level completion.
+
+Additional tasks may be introduced as necessary.
+
+## 10. Product Backlog
+
+The following items are potential development tasks that have not yet been assigned to a specific sprint.
+
+| Feature | Priority | Status |
+|---|---|---|
+| Complete Level 1 | High | In Progress |
+| Validate pitfall death behavior | Medium | Pending |
+| Expand automated test coverage | Medium | Ongoing |
+| Introduce enemy entities | TBD | Planned |
+| Implement combat mechanics | TBD | Planned |
+| Add checkpoints | TBD | Planned |
+| Develop character sprites | TBD | Planned |
+| Implement animations | TBD | Planned |
+| Add sound effects and music | TBD | Planned |
+| Implement main menu | TBD | Planned |
+| Implement pause functionality | TBD | Planned |
+| Add additional levels | TBD | Planned |
+| Implement game completion conditions | TBD | Planned |
+
+Priorities will be assigned or adjusted as development requirements become clearer.
+
+Items may be added, modified, deferred, or removed.
+
+## 11. Testing
+
+The project includes automated tests inherited from the original platformer engine.
 
 Tests can be executed from the project root using:
 
@@ -130,30 +388,100 @@ Tests can be executed from the project root using:
 python -m unittest discover -s tests -v
 ```
 
-Additional tests will be introduced as new gameplay features are implemented.
+### Testing Strategy
 
-## Running the Game
+Testing includes:
 
-From the project root, execute:
+**Automated Testing**
 
-```bash
-python main.py
-```
+- Validate individual gameplay systems.
+- Verify expected interactions.
+- Detect regressions after code changes.
+- Expand coverage as new features are introduced.
 
-Python and Pygame must be installed in the active environment.
+**Manual Testing**
 
-## Project Scope
+- Evaluate player movement and responsiveness.
+- Verify platform collisions and world boundaries.
+- Test collectible and hazard behavior.
+- Confirm level transitions.
+- Validate death and restart functionality.
+- Assess level accessibility and difficulty.
 
-This project is intended to produce a complete, playable 2D adventure platformer.
+Automated tests supplement rather than replace manual gameplay testing.
 
-The underlying engine will continue to evolve where necessary, but development decisions will primarily be driven by the requirements of the game.
+### Known Testing Limitations
 
-The game's specific setting, characters, story, and visual direction will be determined during development.
+- Pitfall death behavior requires testing with actual level geometry.
+- New gameplay features may require additional automated tests.
+- Full gameplay balancing has not yet been performed.
 
-## Future Development
+## 12. Known Issues and Limitations
 
-The initial development phase will focus on transforming the existing engine demonstration into a playable game.
+The project remains under active development.
 
-Subsequent phases will introduce additional gameplay mechanics, content, visual improvements, and overall polish.
+Current limitations include:
 
-The project will be considered complete when it provides a functional and cohesive gameplay experience with a defined beginning, progression system, and ending.
+- Levels are primarily development environments rather than finalized gameplay content.
+- Final visual assets and animations have not been implemented.
+- Audio systems have not yet been incorporated.
+- Enemy behavior and combat systems remain undeveloped.
+- The Game Over screen currently provides basic restart and exit functionality.
+- Final game objectives and progression mechanics have not been established.
+
+This section will be updated as development continues.
+
+## 13. Development Milestones
+
+### Original Engine Foundation
+
+Completed development of the reusable platformer engine, including:
+
+- Core game loop
+- Physics and collisions
+- Player movement
+- Camera management
+- Level loading
+- Entity interactions
+- Health and scoring
+- Automated tests
+
+### Adventure Game Development
+
+Implemented or integrated:
+
+- Horizontal world boundaries
+- Vertical world boundaries
+- Configurable level transitions
+- Transition locking
+- Real-time debug overlay
+- Game Over screen
+- Restart functionality
+
+The current development focus is shifting from infrastructure toward playable game content.
+
+## 14. Project Completion Criteria
+
+The project will be considered complete when it provides:
+
+- A playable beginning.
+- Functional gameplay mechanics.
+- Meaningful progression.
+- Multiple connected or sequential gameplay environments.
+- A defined completion condition.
+- Reliable death and restart behavior.
+- Appropriate visual and audio presentation.
+- Acceptable performance and stability.
+- No known critical gameplay defects.
+
+The final scope may be adjusted based on development priorities and practical constraints.
+
+---
+
+## Development Philosophy
+
+**Build functional systems, test them, and improve them as requirements become clearer.**
+
+The purpose of this project is not simply to demonstrate a collection of game mechanics, but to combine those mechanics into a cohesive, playable experience.
+
+Development will prioritize practical implementation, experimentation, and continuous improvement over unnecessary complexity or rigid planning.

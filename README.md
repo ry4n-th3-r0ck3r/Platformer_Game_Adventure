@@ -73,11 +73,12 @@ Ensure that Python and Pygame are installed in the active environment.
 
 | Input | Action |
 |---|---|
-| A / D | Move horizontally |
-| W / S | Additional movement input where applicable |
-| Jump Key | Jump |
+| A / D or Left/Right Arrow Keys | Move horizontally |
+| W / S  or Up/Down Arrow Keys| Additional movement input where applicable |
+|Shift + Direction| Sprint|
 | P | Toggle real-time debug overlay |
 | N | Advance to the next level (development shortcut) |
+
 
 ### Game Over Menu
 
@@ -104,7 +105,7 @@ The following systems have been implemented.
 
 - Horizontal movement
 - Jumping and gravity
-- Grounded-state detection
+- Grounded state detection
 - Health management
 - Damage handling and cooldowns
 - Player death detection
@@ -112,7 +113,7 @@ The following systems have been implemented.
 
 ### Physics and Collision
 
-- Delta-time-based movement
+- Delta time-based movement
 - Solid platform collision
 - Horizontal world boundaries
 - Upper world boundary
@@ -122,20 +123,20 @@ The following systems have been implemented.
 
 ### Level Management
 
-- JSON-based level configuration
+- JSON based level configuration
 - Multiple registered levels
 - Level loading and switching
 - Configurable level transitions
-- Destination-specific player spawn positions
+- Destination specific player spawn positions
 - Camera tracking and world dimension updates
 
 ### Entity and Interaction Systems
 
-- Registry-based entity creation
+- Registry based entity creation
 - Collectible entities
 - Hazard entities
 - Level transition entities
-- Collision-based interaction detection
+- Collision based interaction detection
 - Collectible scoring
 - Damage interactions
 
@@ -150,7 +151,7 @@ The following systems have been implemented.
 
 The debug overlay can be toggled using the **P** key.
 
-It provides real-time information including:
+It provides real time information including:
 
 - Current level
 - Player world coordinates
@@ -182,21 +183,6 @@ The project uses a modular architecture that separates gameplay systems into dis
 | Interaction Handler | Processing gameplay interactions |
 | Debug Overlay | Displaying development information |
 | Game Over Screen | Rendering and handling the Game Over menu |
-
-### Architecture Principles
-
-Development follows several guiding principles:
-
-1. **Modularity:** Systems should have clearly defined responsibilities.
-2. **Maintainability:** Code should remain understandable and reasonably easy to modify.
-3. **Extensibility:** New functionality should integrate with existing systems where practical.
-4. **Separation of Concerns:** Game-specific behavior should remain distinct from general-purpose engine functionality.
-5. **Incremental Development:** Features should be implemented and validated in manageable stages.
-6. **Practical Optimization:** Performance improvements should address demonstrated needs rather than speculative requirements.
-
-The original engine remains a separate project.
-
-General-purpose improvements developed during game production may be incorporated into the original engine when appropriate.
 
 ## 7. Development Workflow
 

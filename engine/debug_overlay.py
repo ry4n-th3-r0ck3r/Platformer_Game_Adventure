@@ -35,6 +35,7 @@ class DebugOverlay:
             f"Player Y: {player.y:.2f}",
             f"Velocity X: {player.velocity_x:.2f}",
             f"Velocity Y: {player.velocity_y:.2f}",
+            f"Sprinting: {abs(player.velocity_x) > player.speed}",
             f"Grounded: {player.grounded}",
             f"Health: {player.health}/{player.max_health}",
             f"Alive: {player.alive}",

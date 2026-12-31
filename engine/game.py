@@ -168,9 +168,48 @@ class Game:
         if not self.player.alive:
             return
 
+        # Get horizontal movement input
         direction = self.input_handler.get_horizontal_input()
 
-        self.player.velocity_x = direction * self.player.speed
+        # Check sprint input
+        keys = pygame.key.get_pressed()
+
+        sprinting = (
+                keys[pygame.K_LSHIFT]
+                or keys[pygame.K_RSHIFT]
+        )
+
+        # Calculate desired movement speed
+        movement_speed = self.player.speed
+
+        if sprinting:
+            movement_speed *= self.player.sprint_multiplier
+
+        # Ground movement
+        if self.player.grounded:
+
+            # Normal movement and sprinting
+            self.player.velocity_x = direction * movement_speed
+
+        # Air movement
+        else:
+
+            # No directional input: preserve existing momentum
+            if direction == 0:
+                pass
+
+            # Moving in the same direction
+            elif self.player.velocity_x * direction > 0:
+
+                # Preserve existing speed unless accelerating
+                if abs(self.player.velocity_x) < movement_speed:
+                    self.player.velocity_x = direction * movement_speed
+
+            # Moving in the opposite direction or starting from rest
+            else:
+
+                # Allow directional correction
+                self.player.velocity_x = direction * self.player.speed
 
         # Update physical movement
         solids = self.level.get_solids()

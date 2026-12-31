@@ -10,6 +10,9 @@ class Player(Entity):
         self.speed = 200
         self.velocity_x = 0
 
+        # Sprint configuration
+        self.sprint_multiplier = 2
+
         # Vertical movement
         self.velocity_y = 0
         self.gravity = 1000
